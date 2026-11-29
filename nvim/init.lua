@@ -116,7 +116,8 @@ vim.api.nvim_create_autocmd('PackChanged', {
     local kind = ev.data.kind
     if ev.data.spec.name ~= 'nvim-treesitter' or (kind ~= 'install' and kind ~= 'update') then return end
     if not ev.data.active then vim.cmd.packadd 'nvim-treesitter' end
-    vim.cmd 'TSUpdate'
+    -- block until parsers rebuild: TSUpdate is async, and quitting mid-compile leaves stale parsers that break the new queries
+    require('nvim-treesitter').update():wait(300000)
   end,
 })
 
