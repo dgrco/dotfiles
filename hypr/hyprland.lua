@@ -29,7 +29,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "alacritty"
+local terminal    = "ghostty"
 local fileManager = "nautilus"
 local menu        = "fuzzel"
 local browser     = "brave-origin"
