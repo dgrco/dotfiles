@@ -1,12 +1,12 @@
 font-family = CaskaydiaMono NFM
-font-style = Regular
+font-style = SemiLight
 font-size = 13
 font-feature = -calt, -liga, -dlig
 
-theme = slabaster-hearth
+theme = slabaster-naysayer
 
-window-padding-x = 10
-window-padding-y = 10
+window-padding-x = 8
+window-padding-y = 8
 
 cursor-style = block
 cursor-style-blink = true

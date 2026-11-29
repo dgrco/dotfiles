@@ -5,7 +5,7 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 vim.g.have_nerd_font = true
 
---vim.o.guicursor = ''
+vim.o.guicursor = ''
 --vim.o.winborder = 'rounded'
 vim.o.number = true
 vim.o.relativenumber = true
@@ -29,6 +29,7 @@ vim.o.tabstop = 2
 vim.o.shiftwidth = 2
 vim.o.expandtab = true
 vim.o.wrap = false
+vim.o.cursorline = false
 
 -- INDENT: per-filetype widths, matching each language's formatter default
 -- guess-indent and .editorconfig still override these for existing files
@@ -146,7 +147,7 @@ vim.pack.add {
   { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' },
 }
 
-vim.cmd.colorscheme 'slabaster-hearth'
+vim.cmd.colorscheme 'slabaster-naysayer'
 -- stops completed snippets from leaving their placeholder highlighted
 vim.api.nvim_set_hl(0, 'SnippetTabstop', {})
 
