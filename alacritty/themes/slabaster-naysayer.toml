@@ -1,24 +1,24 @@
 [colors.primary]
-background = "#092a25"
-foreground = "#ccb698"
+background = "#072626"
+foreground = "#d3b58d"
 
 [colors.cursor]
-text = "#092a25"
+text = "#072626"
 cursor = "#90ee90"
 
 [colors.selection]
-text = "#ccb698"
+text = "#d3b58d"
 background = "#1a5053"
 
 [colors.normal]
-black   = "#092a25"
+black   = "#072626"
 red     = "#e05252"
 green   = "#3fdf1f"
 yellow  = "#e6db74"
 blue    = "#66d9ef"
 magenta = "#ae81ff"
 cyan    = "#0fdfaf"
-white   = "#ccb698"
+white   = "#d3b58d"
 
 [colors.bright]
 black   = "#126367"
