@@ -12,10 +12,10 @@ history = 10000
 multiplier = 3
 
 [font]
-size = 13.5
+size = 13
 
 [font.normal]
-family = "Consolas"
+family = "Commit Mono Nerd Font"
 style = "Regular"
 
 [font.offset]
