@@ -1,5 +1,5 @@
 general.import = [
-    "~/.config/alacritty/themes/slabaster-hearth.toml"
+    "~/.config/alacritty/themes/slabaster-naysayer.toml"
 ]
 
 [window]
