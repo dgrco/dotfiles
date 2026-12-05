@@ -1,7 +1,8 @@
-font-family = CaskaydiaMono NFM
-font-style = SemiLight
+font-family = Consolas
+font-style = Regular
 font-size = 13
 font-feature = -calt, -liga, -dlig
+adjust-font-baseline = 0
 
 theme = slabaster-naysayer
 

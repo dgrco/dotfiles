@@ -12,10 +12,10 @@ history = 10000
 multiplier = 3
 
 [font]
-size = 12
+size = 13.5
 
 [font.normal]
-family = "JetBrainsMono NFM"
+family = "Consolas"
 style = "Regular"
 
 [font.offset]
