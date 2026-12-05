@@ -145,9 +145,33 @@ vim.pack.add {
   gh 'stevearc/conform.nvim',
   { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' },
   { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' },
+  { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 }
 
-vim.cmd.colorscheme 'slabaster-naysayer'
+require("rose-pine").setup({
+  variant = "auto",
+  dark_variant = "moon",
+  extend_background_behind_borders = true,
+  palette = {
+    moon = {
+      base = "#16171e",
+      surface = "#20222c",
+      overlay = "#2e3140",
+      highlight_low = "#20222c",
+    },
+  },
+  styles = {
+    bold = true,
+    italic = false,
+    transparency = false,
+  },
+  highlight_groups = {
+    CursorLine = { bg = "foam", blend = 10 },
+    Comment = { italic = true },
+  },
+})
+
+vim.cmd.colorscheme 'rose-pine'
 -- stops completed snippets from leaving their placeholder highlighted
 vim.api.nvim_set_hl(0, 'SnippetTabstop', {})
 

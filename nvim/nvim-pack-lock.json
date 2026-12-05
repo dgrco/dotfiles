@@ -70,6 +70,10 @@
       "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
+    "rose-pine": {
+      "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
+      "src": "https://github.com/rose-pine/neovim"
+    },
     "slabaster.nvim": {
       "rev": "f1fd0fc5b2b15ffd55b78aa623151afc18d7e4e6",
       "src": "https://github.com/dgrco/slabaster.nvim"
