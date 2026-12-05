@@ -155,9 +155,9 @@ require("rose-pine").setup({
   palette = {
     moon = {
       base = "#16171e",
-      surface = "#20222c",
-      overlay = "#2e3140",
-      highlight_low = "#20222c",
+      surface = "#1d1f28",
+      overlay = "#2b2e3c",
+      highlight_low = "#1d1f28",
     },
   },
   styles = {
