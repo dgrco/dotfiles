@@ -457,7 +457,6 @@ require('blink.cmp').setup {
   keymap = { preset = 'default', ['<C-n>'] = { 'select_next', 'show' } },
   appearance = { nerd_font_variant = 'mono' },
   completion = {
-    trigger = { show_on_keyword = false },
     documentation = { auto_show = false },
     list = { selection = { preselect = true } },
     menu = { auto_show = true, max_height = 10, draw = { columns = { { 'label' }, { 'kind' } } } },
