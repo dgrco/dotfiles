@@ -148,18 +148,19 @@ vim.pack.add {
   { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 }
 
+local backgrounds = {
+  slate = { base = "#16171e", surface = "#1d1f28", overlay = "#2b2e3c", highlight_low = "#1d1f28" },
+  ink = { base = "#121212", surface = "#1a1c24", overlay = "#282b37", highlight_low = "#1a1c24" },
+}
+-- written by the `theme` script in dotfiles/bin
+local theme_file = (vim.env.XDG_STATE_HOME or vim.fn.expand '~/.local/state') .. '/theme'
+local theme = vim.fn.filereadable(theme_file) == 1 and vim.fn.readfile(theme_file)[1] or 'slate'
+
 require("rose-pine").setup({
   variant = "auto",
   dark_variant = "moon",
   extend_background_behind_borders = true,
-  palette = {
-    moon = {
-      base = "#16171e",
-      surface = "#1d1f28",
-      overlay = "#2b2e3c",
-      highlight_low = "#1d1f28",
-    },
-  },
+  palette = { moon = backgrounds[theme] or backgrounds.slate },
   styles = {
     bold = true,
     italic = false,
