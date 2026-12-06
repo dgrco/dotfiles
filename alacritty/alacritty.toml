@@ -1,5 +1,5 @@
 general.import = [
-    "~/.config/alacritty/themes/rose-pine-slate.toml"
+    "~/.config/alacritty/themes/slabaster-hearth.toml"
 ]
 
 [window]
