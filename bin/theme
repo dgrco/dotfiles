@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+case "${1:-}" in
+  slate | ink) name="rose-pine-$1" ;;
+  *) echo "usage: theme slate|ink" >&2; exit 1 ;;
+esac
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+state="${XDG_STATE_HOME:-$HOME/.local/state}"
+
+switch() {
+  file="$1" pattern="$2" replacement="$3"
+  if ! grep -q "$pattern" "$file"; then
+    echo "theme: no rose-pine theme line in $file, left it alone" >&2
+    return 1
+  fi
+  sed -i "s|$pattern|$replacement|" "$file"
+}
+
+status=0
+switch "$config/alacritty/alacritty.toml" 'themes/rose-pine-[a-z]*\.toml' "themes/$name.toml" || status=1
+switch "$config/foot/foot.ini" 'themes/rose-pine-[a-z]*\.ini' "themes/$name.ini" || status=1
+switch "$config/ghostty/config" '^theme = rose-pine-[a-z]*' "theme = $name" || status=1
+
+mkdir -p "$state"
+echo "$1" > "$state/theme"
+
+exit "$status"
