@@ -300,32 +300,45 @@ vim.keymap.set('n', '<leader>?t', fzf.builtin, { desc = 'fzf-lua builtins' })
 local function jump_to_reference(forward)
   local client = vim.lsp.get_clients({ bufnr = 0, method = 'textDocument/documentHighlight' })[1]
   if not client then return end
-  local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
-  local response = client:request_sync('textDocument/documentHighlight', params, 500, 0)
-  if not response or response.err or not response.result then return end
+  local win, buf = vim.api.nvim_get_current_win(), vim.api.nvim_get_current_buf()
+  local cursor = vim.api.nvim_win_get_cursor(win)
+  local changedtick = vim.b[buf].changedtick
+  local params = vim.lsp.util.make_position_params(win, client.offset_encoding)
 
-  local positions = {}
-  for _, highlight in ipairs(response.result) do
-    local row = highlight.range.start.line
-    local line = vim.api.nvim_buf_get_lines(0, row, row + 1, false)[1] or ''
-    table.insert(positions, { row + 1, vim.str_byteindex(line, client.offset_encoding, highlight.range.start.character, false) })
-  end
-  table.sort(positions, function(a, b) return a[1] < b[1] or (a[1] == b[1] and a[2] < b[2]) end)
-  if #positions == 0 then return end
-
-  local cursor = vim.api.nvim_win_get_cursor(0)
-  local function after_cursor(pos) return pos[1] > cursor[1] or (pos[1] == cursor[1] and pos[2] > cursor[2]) end
-  local function before_cursor(pos) return pos[1] < cursor[1] or (pos[1] == cursor[1] and pos[2] < cursor[2]) end
-  local target = forward and positions[1] or positions[#positions]
-  for i = 1, #positions do
-    local pos = forward and positions[i] or positions[#positions + 1 - i]
-    if (forward and after_cursor(pos)) or (not forward and before_cursor(pos)) then
-      target = pos
-      break
+  client:request('textDocument/documentHighlight', params, function(err, result)
+    if err then
+      vim.notify('documentHighlight failed: ' .. err.message, vim.log.levels.WARN)
+      return
     end
-  end
-  vim.cmd "normal! m'"
-  vim.api.nvim_win_set_cursor(0, target)
+    -- the user may have moved or typed while the server was answering; jumping then would be surprising
+    local unchanged = vim.api.nvim_get_current_win() == win
+      and vim.api.nvim_win_get_buf(win) == buf
+      and vim.b[buf].changedtick == changedtick
+      and vim.deep_equal(vim.api.nvim_win_get_cursor(win), cursor)
+    if not result or not unchanged then return end
+
+    local positions = {}
+    for _, highlight in ipairs(result) do
+      local row = highlight.range.start.line
+      local line = vim.api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ''
+      table.insert(positions, { row + 1, vim.str_byteindex(line, client.offset_encoding, highlight.range.start.character, false) })
+    end
+    table.sort(positions, function(a, b) return a[1] < b[1] or (a[1] == b[1] and a[2] < b[2]) end)
+    if #positions == 0 then return end
+
+    local function after_cursor(pos) return pos[1] > cursor[1] or (pos[1] == cursor[1] and pos[2] > cursor[2]) end
+    local function before_cursor(pos) return pos[1] < cursor[1] or (pos[1] == cursor[1] and pos[2] < cursor[2]) end
+    local target = forward and positions[1] or positions[#positions]
+    for i = 1, #positions do
+      local pos = forward and positions[i] or positions[#positions + 1 - i]
+      if (forward and after_cursor(pos)) or (not forward and before_cursor(pos)) then
+        target = pos
+        break
+      end
+    end
+    vim.cmd "normal! m'"
+    vim.api.nvim_win_set_cursor(win, target)
+  end, buf)
 end
 
 vim.api.nvim_create_autocmd('LspAttach', {
