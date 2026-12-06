@@ -28,10 +28,10 @@
         "calendar": {
             "mode": "month",
             "format": {
-                "months":   "<span color='#ffffff'><b>{}</b></span>",
-                "days":     "<span color='#d0d0d4'>{}</span>",
-                "weekdays": "<span color='#8e8e93'>{}</span>",
-                "today":    "<span color='#0a84ff'><b>{}</b></span>"
+                "months":   "<span color='#e0def4'><b>{}</b></span>",
+                "days":     "<span color='#908caa'>{}</span>",
+                "weekdays": "<span color='#6e6a86'>{}</span>",
+                "today":    "<span color='#e0def4'><b>{}</b></span>"
             }
         }
     }
