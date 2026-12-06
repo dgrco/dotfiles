@@ -162,13 +162,12 @@ require("rose-pine").setup({
   extend_background_behind_borders = true,
   palette = { moon = backgrounds[theme] or backgrounds.slate },
   styles = {
-    bold = true,
+    bold = false,
     italic = false,
     transparency = false,
   },
   highlight_groups = {
     CursorLine = { bg = "foam", blend = 10 },
-    Comment = { italic = true },
   },
 })
 
