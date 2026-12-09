@@ -12,11 +12,11 @@ history = 10000
 multiplier = 3
 
 [font]
-size = 12
+size = 13
 
 [font.normal]
-family = "JetBrainsMono Nerd Font Mono"
-style = "Regular"
+family = "CaskaydiaMono Nerd Font Mono"
+style = "SemiLight"
 
 [font.offset]
 x = 0
