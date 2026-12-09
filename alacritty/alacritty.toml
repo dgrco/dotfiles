@@ -26,9 +26,9 @@ y = 0
 x = 0
 y = 0
 
-[cursor]
-style = { blinking = "Always" }
-blink_interval = 500
+# [cursor]
+# style = { blinking = "Always" }
+# blink_interval = 500
 
 # Basic selection and search colors
 [selection]
