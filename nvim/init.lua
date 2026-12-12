@@ -296,6 +296,8 @@ vim.keymap.set('n', '<leader>?h', fzf.help_tags, { desc = 'Help tags' })
 vim.keymap.set('n', '<leader>?k', fzf.keymaps, { desc = 'Keymaps' })
 vim.keymap.set('n', '<leader>?t', fzf.builtin, { desc = 'fzf-lua builtins' })
 
+local doc_padding = 'solid'
+
 local function jump_to_reference(forward)
   local client = vim.lsp.get_clients({ bufnr = 0, method = 'textDocument/documentHighlight' })[1]
   if not client then return end
@@ -358,6 +360,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('grf', fzf.lsp_finder, 'Definition, references, implementations')
     map(']]', function() jump_to_reference(true) end, 'Next reference')
     map('[[', function() jump_to_reference(false) end, 'Previous reference')
+    map('K', function() vim.lsp.buf.hover { border = doc_padding } end, 'Hover documentation')
 
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if client and client:supports_method('textDocument/inlayHint', event.buf) then
@@ -456,13 +459,13 @@ require('blink.cmp').setup {
   keymap = { preset = 'default', ['<C-n>'] = { 'select_next', 'show' } },
   appearance = { nerd_font_variant = 'mono' },
   completion = {
-    documentation = { auto_show = false },
+    documentation = { auto_show = false, window = { border = doc_padding } },
     list = { selection = { preselect = true } },
     menu = { auto_show = true, max_height = 10, draw = { columns = { { 'label' }, { 'kind' } } } },
   },
   sources = { default = { 'lsp', 'path' } },
   fuzzy = { implementation = 'prefer_rust_with_warning' },
-  signature = { enabled = true },
+  signature = { enabled = true, window = { border = doc_padding } },
 }
 
 local treesitter = require 'nvim-treesitter'
