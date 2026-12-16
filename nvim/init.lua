@@ -212,7 +212,9 @@ require('gitsigns').setup {
 }
 
 require('which-key').setup {
-  delay = 0,
+  delay = function(ctx)
+    return ctx.plugin and 0 or 400
+  end,
   icons = { mappings = vim.g.have_nerd_font },
   win = { padding = { 1, 4 }, border = 'rounded', col = vim.o.columns },
   layout = { width = { min = 20, max = 50 }, spacing = 6 },
