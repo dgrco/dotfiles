@@ -1,16 +1,10 @@
-/* palette from ~/.config/alacritty/themes/rose-pine-slate.toml */
-@define-color base      #16171e;
-@define-color surface   #1c1e26;
-@define-color overlay   #2c2f3a;
-@define-color muted     #6e6a86;
-@define-color subtle    #908caa;
-@define-color text      #e0def4;
-@define-color love      #eb6f92;
-@define-color gold      #f6c177;
-@define-color rose      #ea9a97;
-@define-color pine      #3e8fb0;
-@define-color foam      #9ccfd8;
-@define-color iris      #c4a7e7;
+/* palette from ~/.config/alacritty/themes/slabaster-void.toml */
+@define-color base      #181818;
+@define-color surface   #202020;
+@define-color overlay   #484848;
+@define-color muted     #7c7c7c;
+@define-color text      #e4e4ef;
+@define-color red       #f43841;
 
 * {
     font-family: "Inter Variable", "Inter", sans-serif;
@@ -53,7 +47,7 @@ window#waybar {
 }
 
 #workspaces button.urgent {
-    color: @love;
+    color: @red;
 }
 
 #clock {
