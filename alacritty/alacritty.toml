@@ -15,8 +15,8 @@ multiplier = 3
 size = 13
 
 [font.normal]
-family = "CaskaydiaMono Nerd Font Mono"
-style = "SemiLight"
+family = "CommitMono Nerd Font Mono"
+style = "Regular"
 
 [font.offset]
 x = 0
