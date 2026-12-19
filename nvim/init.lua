@@ -132,7 +132,6 @@ vim.pack.add {
   gh 'stevearc/oil.nvim',
   gh 'nvim-lua/plenary.nvim',
   gh 'sindrets/diffview.nvim',
-  gh 'NeogitOrg/neogit',
   gh 'ibhagwan/fzf-lua',
   gh 'neovim/nvim-lspconfig',
   gh 'mason-org/mason.nvim',
@@ -223,7 +222,6 @@ require('which-key').setup {
     { '<leader>t', group = '[T]oggle' },
     { '<leader>l', group = '[L]SP' },
     { '<leader>?', group = 'Help' },
-    { '<leader>n', group = '[N]eogit' },
     { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
     { '<leader>G', group = '[G]it' },
     { 'gr', group = 'LSP Actions' },
@@ -242,19 +240,6 @@ statusline.section_location = function() return '%2l:%-2v' end
 
 require('oil').setup()
 vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
-
-local neogit = require 'neogit'
-neogit.setup {
-  graph_style = 'unicode',
-  integrations = { diffview = true, fzf_lua = true },
-}
-vim.keymap.set('n', '<leader>ns', neogit.open, { desc = '[N]eogit [S]tatus' })
-vim.keymap.set('n', '<leader>nc', function() neogit.open { 'commit' } end, { desc = '[N]eogit [C]ommit' })
-vim.keymap.set('n', '<leader>nl', function() neogit.open { 'log' } end, { desc = '[N]eogit [L]og' })
-vim.keymap.set('n', '<leader>np', function() neogit.open { 'push' } end, { desc = '[N]eogit [P]ush' })
-vim.keymap.set('n', '<leader>nP', function() neogit.open { 'pull' } end, { desc = '[N]eogit [P]ull' })
-vim.keymap.set('n', '<leader>nb', function() neogit.open { 'branch' } end, { desc = '[N]eogit [B]ranch' })
-vim.keymap.set('n', '<leader>nd', function() neogit.open { 'diff' } end, { desc = '[N]eogit [D]iff' })
 
 local fzf = require 'fzf-lua'
 fzf.setup {
