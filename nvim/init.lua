@@ -288,6 +288,16 @@ vim.keymap.set('n', '<leader>Gk', fzf.git_hunks, { desc = '[G]it hunks in repo' 
 vim.keymap.set('n', '<leader>Gc', fzf.git_commits, { desc = '[G]it [C]ommits' })
 vim.keymap.set('n', '<leader>GC', fzf.git_bcommits, { desc = '[G]it buffer [C]ommits' })
 vim.keymap.set('n', '<leader>GB', fzf.git_blame, { desc = '[G]it buffer [B]lame' })
+local diffview_close = { 'n', 'q', '<cmd>DiffviewClose<CR>', { desc = 'Close Diffview' } }
+require('diffview').setup {
+  keymaps = {
+    view = { diffview_close },
+    file_panel = { diffview_close },
+    file_history_panel = { diffview_close },
+  },
+}
+
+vim.keymap.set('n', '<leader>Gd', '<cmd>DiffviewOpen<CR>', { desc = '[G]it [D]iff repo' })
 vim.keymap.set('n', '<leader>Gh', '<cmd>DiffviewFileHistory %<CR>', { desc = '[G]it file [H]istory' })
 vim.keymap.set('n', '<leader>GH', '<cmd>DiffviewFileHistory<CR>', { desc = '[G]it repo [H]istory' })
 vim.keymap.set('n', '<leader>?h', fzf.help_tags, { desc = 'Help tags' })
