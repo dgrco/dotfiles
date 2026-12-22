@@ -165,7 +165,7 @@ require("rose-pine").setup({
   },
 })
 
-vim.cmd.colorscheme 'slabaster-quiet'
+vim.cmd.colorscheme 'slabaster-naysayer'
 -- stops completed snippets from leaving their placeholder highlighted
 vim.api.nvim_set_hl(0, 'SnippetTabstop', {})
 
