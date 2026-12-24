@@ -242,10 +242,18 @@ require('oil').setup()
 vim.keymap.set('n', '-', '<cmd>Oil<CR>', { desc = 'Open parent directory' })
 
 local fzf = require 'fzf-lua'
+local fzf_defaults = require('fzf-lua.defaults').defaults
+local fd_excludes, rg_excludes = '', ''
+for _, dir in ipairs { 'node_modules', 'dist', 'build', '.cache', 'target', 'out', 'bin', 'obj' } do
+  fd_excludes = fd_excludes .. '--exclude ' .. dir .. ' '
+  rg_excludes = rg_excludes .. '-g "!' .. dir .. '" '
+end
 fzf.setup {
   'telescope',
+  defaults = { file_icons = false },
   winopts = { preview = { layout = 'vertical' } },
-  file_ignore_patterns = { 'node_modules', '%.git/', 'dist/', 'build/', '.cache', 'target/', 'out', 'bin', 'obj' },
+  files = { fd_opts = fd_excludes .. fzf_defaults.files.fd_opts },
+  grep = { rg_opts = rg_excludes .. fzf_defaults.grep.rg_opts },
 }
 vim.keymap.set('n', '<leader>f', fzf.files, { desc = 'Find files' })
 vim.keymap.set('n', '<leader>g', fzf.live_grep, { desc = 'Live grep' })
