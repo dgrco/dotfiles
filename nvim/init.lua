@@ -251,7 +251,6 @@ end
 fzf.setup {
   'telescope',
   defaults = { file_icons = false },
-  winopts = { preview = { layout = 'vertical' } },
   files = { fd_opts = fd_excludes .. fzf_defaults.files.fd_opts },
   grep = { rg_opts = rg_excludes .. fzf_defaults.grep.rg_opts },
 }
