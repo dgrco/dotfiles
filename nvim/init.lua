@@ -141,6 +141,7 @@ vim.pack.add {
   { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' },
   { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' },
   { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+  gh 'ellisonleao/gruvbox.nvim',
 }
 
 require("rose-pine").setup({
@@ -165,7 +166,30 @@ require("rose-pine").setup({
   },
 })
 
-vim.cmd.colorscheme 'slabaster-naysayer'
+require('gruvbox').setup {
+  contrast = 'hard',
+  bold = false,
+  italic = { strings = false, emphasis = false, comments = false, operators = false, folds = false },
+  transparent_mode = true, -- blends the sign column; Normal and NormalFloat below stay solid
+  -- keep in sync with the gruvbox-gray terminal themes
+  palette_overrides = {
+    dark0_hard = '#1a1a1a', dark1 = '#323232', dark2 = '#444444', dark3 = '#545454', dark4 = '#646464',
+    gray = '#7b7b7b', bright_red = '#e85c4a',
+  },
+  overrides = {
+    Normal = { bg = '#1a1a1a' },
+    NormalFloat = { bg = '#282828' },
+    Pmenu = { bg = '#282828' },
+    PmenuSel = { fg = '#ebdbb2', bg = '#444444' },
+    BlinkCmpLabelMatch = { link = 'GruvboxOrange' },
+    BlinkCmpKindFunction = { link = 'GruvboxGreen' },
+    BlinkCmpKindMethod = { link = 'GruvboxGreen' },
+    Operator = { link = 'GruvboxFg1' },
+    ['@keyword.modifier'] = { link = 'GruvboxOrange' },
+  },
+}
+
+vim.cmd.colorscheme 'gruvbox'
 -- stops completed snippets from leaving their placeholder highlighted
 vim.api.nvim_set_hl(0, 'SnippetTabstop', {})
 
