@@ -34,8 +34,8 @@ vim.o.cursorline = false
 -- INDENT: per-filetype widths, matching each language's formatter default
 -- guess-indent and .editorconfig still override these for existing files
 local indent_by_filetype = {
-  c = 4,
-  cpp = 4,
+  c = 2,
+  cpp = 2,
   cs = 4,
   rust = 4,
   python = 4,
