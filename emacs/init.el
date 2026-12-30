@@ -15,7 +15,7 @@
 (setq warning-suppress-types '((files)))
 
 ;;; Look
-(add-to-list 'default-frame-alist '(font . "Consolas-15"))
+(add-to-list 'default-frame-alist '(font . "Consolas-13"))
 (use-package gruber-darker-theme
   :config (load-theme 'gruber-darker t))
 
